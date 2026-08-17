@@ -1,0 +1,803 @@
+[
+    {
+        "columns": [
+            {
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO",
+                "default_value": "gen_random_uuid()"
+            },
+            {
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "NO",
+                "default_value": "now()"
+            },
+            {
+                "data_type": "uuid",
+                "column_name": "user_id",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "uuid",
+                "column_name": "script_id",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "source_url",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "jina_raw_content",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "jsonb",
+                "column_name": "ai_extracted_insights",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "integer",
+                "column_name": "bull_rating",
+                "is_nullable": "YES",
+                "default_value": "0"
+            },
+            {
+                "data_type": "jsonb",
+                "column_name": "metadata",
+                "is_nullable": "YES",
+                "default_value": "'{}'::jsonb"
+            }
+        ],
+        "table_name": "osint_sources_ledger"
+    },
+    {
+        "columns": [
+            {
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO",
+                "default_value": "gen_random_uuid()"
+            },
+            {
+                "data_type": "uuid",
+                "column_name": "script_id",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "uuid",
+                "column_name": "user_id",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES",
+                "default_value": "now()"
+            },
+            {
+                "data_type": "text",
+                "column_name": "final_video_url",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "publish_status",
+                "is_nullable": "YES",
+                "default_value": "'pending'::text"
+            },
+            {
+                "data_type": "jsonb",
+                "column_name": "localized_shorts_data",
+                "is_nullable": "YES",
+                "default_value": null
+            }
+        ],
+        "table_name": "auditscript_shorts"
+    },
+    {
+        "columns": [
+            {
+                "data_type": "uuid",
+                "column_name": "script_id",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "uuid",
+                "column_name": "user_id",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES",
+                "default_value": "now()"
+            },
+            {
+                "data_type": "text",
+                "column_name": "status",
+                "is_nullable": "YES",
+                "default_value": "'processing'::text"
+            },
+            {
+                "data_type": "jsonb",
+                "column_name": "visual_assets",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "main_audio_url",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "jsonb",
+                "column_name": "localized_assets",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "final_video_url",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "jsonb",
+                "column_name": "translation_audit_metrics",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "jsonb",
+                "column_name": "main_assets_chunks",
+                "is_nullable": "YES",
+                "default_value": "'[]'::jsonb"
+            }
+        ],
+        "table_name": "autotube_assets"
+    },
+    {
+        "columns": [
+            {
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO",
+                "default_value": "gen_random_uuid()"
+            },
+            {
+                "data_type": "text",
+                "column_name": "phrase",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "context_intent",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "language",
+                "is_nullable": "NO",
+                "default_value": null
+            }
+        ],
+        "table_name": "crypto_lexicon"
+    },
+    {
+        "columns": [
+            {
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "email",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "integer",
+                "column_name": "credits",
+                "is_nullable": "YES",
+                "default_value": "0"
+            },
+            {
+                "data_type": "boolean",
+                "column_name": "is_subscribed",
+                "is_nullable": "YES",
+                "default_value": "false"
+            },
+            {
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "NO",
+                "default_value": "timezone('utc'::text, now())"
+            },
+            {
+                "data_type": "boolean",
+                "column_name": "is_admin",
+                "is_nullable": "YES",
+                "default_value": "false"
+            }
+        ],
+        "table_name": "profiles"
+    },
+    {
+        "columns": [
+            {
+                "data_type": "bigint",
+                "column_name": "id",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES",
+                "default_value": "now()"
+            },
+            {
+                "data_type": "text",
+                "column_name": "category",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "content",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "description",
+                "is_nullable": "YES",
+                "default_value": null
+            }
+        ],
+        "table_name": "knowledge_base"
+    },
+    {
+        "columns": [
+            {
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO",
+                "default_value": "gen_random_uuid()"
+            },
+            {
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "NO",
+                "default_value": "now()"
+            },
+            {
+                "data_type": "text",
+                "column_name": "topic",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "language",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "tone",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "sponsor",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "status",
+                "is_nullable": "YES",
+                "default_value": "'processing'::text"
+            },
+            {
+                "data_type": "text",
+                "column_name": "script_content",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "red_team_report",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "seo_tags",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "suggested_titles",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "video_description",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "b_roll_content",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "sources",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "user_id",
+                "is_nullable": "YES",
+                "default_value": "(auth.uid())::text"
+            },
+            {
+                "data_type": "text",
+                "column_name": "style_sample",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "script_length",
+                "is_nullable": "YES",
+                "default_value": "'standard'::text"
+            },
+            {
+                "data_type": "jsonb",
+                "column_name": "audit_metrics",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "jsonb",
+                "column_name": "cinematic_blueprint",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "jsonb",
+                "column_name": "localized_scripts",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "target_languages",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "pinned_comment",
+                "is_nullable": "YES",
+                "default_value": null
+            }
+        ],
+        "table_name": "autotube_scripts"
+    },
+    {
+        "columns": [
+            {
+                "data_type": "bigint",
+                "column_name": "id",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES",
+                "default_value": "now()"
+            },
+            {
+                "data_type": "date",
+                "column_name": "week_start",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "date",
+                "column_name": "week_end",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "weekly_context",
+                "is_nullable": "NO",
+                "default_value": null
+            }
+        ],
+        "table_name": "market_stats_weekly"
+    },
+    {
+        "columns": [
+            {
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO",
+                "default_value": "gen_random_uuid()"
+            },
+            {
+                "data_type": "uuid",
+                "column_name": "script_id",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "language",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "source_text_en",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "proposed_text",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "golden_text",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "pair_rating",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "error_type",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "NO",
+                "default_value": "timezone('utc'::text, now())"
+            }
+        ],
+        "table_name": "translation_dataset"
+    },
+    {
+        "columns": [
+            {
+                "data_type": "bigint",
+                "column_name": "id",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "NO",
+                "default_value": "timezone('utc'::text, now())"
+            },
+            {
+                "data_type": "date",
+                "column_name": "date",
+                "is_nullable": "YES",
+                "default_value": "CURRENT_DATE"
+            },
+            {
+                "data_type": "text",
+                "column_name": "confidence_ledger",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "numeric",
+                "column_name": "mvrv_ratio",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "integer",
+                "column_name": "fear_greed_score",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "numeric",
+                "column_name": "yield_curve",
+                "is_nullable": "YES",
+                "default_value": null
+            }
+        ],
+        "table_name": "market_stats"
+    },
+    {
+        "columns": [
+            {
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO",
+                "default_value": "gen_random_uuid()"
+            },
+            {
+                "data_type": "text",
+                "column_name": "email",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "NO",
+                "default_value": "timezone('utc'::text, now())"
+            }
+        ],
+        "table_name": "waitlist_signups"
+    },
+    {
+        "columns": [
+            {
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO",
+                "default_value": "gen_random_uuid()"
+            },
+            {
+                "data_type": "character varying",
+                "column_name": "user_id",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "character varying",
+                "column_name": "series_type",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "jsonb",
+                "column_name": "prompts_payload",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES",
+                "default_value": "now()"
+            },
+            {
+                "data_type": "timestamp with time zone",
+                "column_name": "updated_at",
+                "is_nullable": "YES",
+                "default_value": "now()"
+            }
+        ],
+        "table_name": "prompt_templates"
+    },
+    {
+        "columns": [
+            {
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO",
+                "default_value": "uuid_generate_v4()"
+            },
+            {
+                "data_type": "text",
+                "column_name": "series_name",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "integer",
+                "column_name": "episode_number",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "timestamp with time zone",
+                "column_name": "published_at",
+                "is_nullable": "NO",
+                "default_value": "timezone('utc'::text, now())"
+            },
+            {
+                "data_type": "text",
+                "column_name": "core_thesis",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "predictions_made",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "market_status_at_time",
+                "is_nullable": "YES",
+                "default_value": null
+            }
+        ],
+        "table_name": "series_lore"
+    },
+    {
+        "columns": [
+            {
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO",
+                "default_value": "gen_random_uuid()"
+            },
+            {
+                "data_type": "text",
+                "column_name": "phrase",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "character varying",
+                "column_name": "language",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "character varying",
+                "column_name": "source_language",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "character varying",
+                "column_name": "source_id",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "text",
+                "column_name": "english_translation",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "character varying",
+                "column_name": "context_intent",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "character varying",
+                "column_name": "tone_class",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "character varying",
+                "column_name": "sentence_shape",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "boolean",
+                "column_name": "is_audited",
+                "is_nullable": "YES",
+                "default_value": "false"
+            },
+            {
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES",
+                "default_value": "now()"
+            }
+        ],
+        "table_name": "lexicon_v2_raw"
+    },
+    {
+        "columns": [
+            {
+                "data_type": "uuid",
+                "column_name": "id",
+                "is_nullable": "NO",
+                "default_value": "gen_random_uuid()"
+            },
+            {
+                "data_type": "text",
+                "column_name": "phrase",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "character varying",
+                "column_name": "language",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "character varying",
+                "column_name": "context_intent",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "character varying",
+                "column_name": "tone_class",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "character varying",
+                "column_name": "sentence_shape",
+                "is_nullable": "NO",
+                "default_value": null
+            },
+            {
+                "data_type": "integer",
+                "column_name": "frequency_count",
+                "is_nullable": "YES",
+                "default_value": "1"
+            },
+            {
+                "data_type": "integer",
+                "column_name": "usage_count",
+                "is_nullable": "YES",
+                "default_value": "0"
+            },
+            {
+                "data_type": "timestamp with time zone",
+                "column_name": "last_used_at",
+                "is_nullable": "YES",
+                "default_value": null
+            },
+            {
+                "data_type": "timestamp with time zone",
+                "column_name": "created_at",
+                "is_nullable": "YES",
+                "default_value": "now()"
+            }
+        ],
+        "table_name": "speech_dna_production"
+    }
+]
