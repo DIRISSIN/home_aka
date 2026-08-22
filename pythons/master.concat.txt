@@ -1,0 +1,3 @@
+ffconcat version 1.0
+file 'C:/Users/magda/Desktop/Home/pythons/a.mp4'
+file 'C:/Users/magda/Desktop/Home/pythons/b.mp4'

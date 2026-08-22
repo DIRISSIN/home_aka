@@ -1,11 +1,12 @@
 """
-Deploy Dynamic Series Routing prompts (m16 / m98 / m110 / m243) into Supabase
-prompt_templates for all global archetypes.
+Deploy Dynamic Series Routing prompts (m16 / m98 / m110 / m190 / m243) into
+Supabase prompt_templates for all global archetypes.
 
 - MARKET_WEEKLY keeps the market-weekly PACING_RULES (base template).
 - CRYPTO_FUNDAMENTALS / ONCHAIN_INVESTIGATION / FED_NARRATIVE_COLLISION get
   pinned educational/documentary/collision PACING_RULES + their genomes.
-- m98 and m110 now carry <SERIES_GENOME> so live tape cannot infect evergreen.
+- m98, m110, and m190 carry <SERIES_GENOME> so live tape / Dark Finance
+  market-weekly scoring cannot infect evergreen.
 
 Run:
     python apply_sentient_prompts.py
@@ -21,6 +22,7 @@ from dotenv import load_dotenv
 from supabase import create_client
 
 from dynamic_series_prompts import ARCHETYPE_PACING_BLUEPRINTS, PROMPT_PACK
+from shared_pipeline_prompts import SHARED_PROMPT_PACK
 from series_creator import (
     ARCHETYPE_GENOMES,
     GENOME_AWARE_PROMPT_KEYS,
@@ -54,7 +56,7 @@ def write_local_payload_snapshot() -> None:
     """Keep a JSON snapshot for git / Make.com audits."""
     snapshot = {
         key: {"system": body["system"], "user": body["user"]}
-        for key, body in PROMPT_PACK.items()
+        for key, body in {**PROMPT_PACK, **SHARED_PROMPT_PACK}.items()
     }
     PROMPTS_OUT.write_text(
         json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n",
@@ -94,6 +96,11 @@ def patch_series(series_type: str) -> None:
         payload[key]["system"] = PROMPT_PACK[key].get("system", "")
         payload[key]["user"] = build_series_prompt_user(series_type, key)
 
+    for key, body in SHARED_PROMPT_PACK.items():
+        payload.setdefault(key, {})
+        payload[key]["system"] = body.get("system", "")
+        payload[key]["user"] = body["user"]
+
     row_id = rows.data[0]["id"]
     supabase.table("prompt_templates").update(
         {"prompts_payload": payload, "series_genome": genome}
@@ -113,15 +120,45 @@ def patch_series(series_type: str) -> None:
         .get("m16_pacing_architect", {})
         .get("user", "")
     )
+    stored_m190 = (
+        (stored.get("prompts_payload") or {})
+        .get("m190_quality_oracle", {})
+        .get("user", "")
+    )
+    stored_m112 = (
+        (stored.get("prompts_payload") or {})
+        .get("m112_scriptwriter", {})
+        .get("user", "")
+    )
+    stored_m183 = (
+        (stored.get("prompts_payload") or {})
+        .get("m183_seo_expert", {})
+        .get("user", "")
+    )
+    stored_m284 = (
+        (stored.get("prompts_payload") or {})
+        .get("m284_script_surgeon", {})
+        .get("user", "")
+    )
     wrote = (
         stored_genome.get("narrative") == genome.get("narrative")
         and "<SERIES_GENOME>" in stored_m16
+        and "hook_strength" in stored_m190
+        and "SHORTS SANCTUARY" in stored_m112
+        and "TIMESTAMP HARD LOCK" in stored_m183
+        and "EXACT STRING REPLACER" in stored_m284
+        and "GATE, not a hunter" in stored_m190
     )
 
     m16 = payload["m16_pacing_architect"]["user"]
     m98 = payload["m98_data_audit"]["user"]
+    m190 = payload.get("m190_quality_oracle", {}).get("user", "")
     flags = {
         "genome": "<SERIES_GENOME>" in m16 and "<SERIES_GENOME>" in m98,
+        "oracle_genome": "<SERIES_GENOME>" in m190,
+        "dark_finance": "hook_strength" in m190 and "penalty_hits" in m190,
+        "oracle_shorts_safe": "SHORTS SANCTUARY" in m190 or "DO NOT TOUCH" in m190,
+        "ladder": "ONE-WAY KNOWLEDGE LADDER" in m16,
         "mentor_pacing": (
             series_type != "CRYPTO_FUNDAMENTALS"
             or ("Mentor Close" in m16 and "Supportive Boundaries" in m16)

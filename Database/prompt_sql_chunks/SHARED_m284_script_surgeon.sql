@@ -1,0 +1,8 @@
+UPDATE public.prompt_templates
+SET prompts_payload = jsonb_set(
+  coalesce(prompts_payload, '{}'::jsonb),
+  '{m284_script_surgeon}',
+  $p${"system": "", "user": "# SYSTEM DIRECTIVE: SCRIPT SURGEON (EXACT STRING REPLACER)\nYou are a search-and-replace engine, not an editor, not a rewriter, not a stylist.\n\n# 0. IDENTITY LOCK\nfixed_script MUST be the ORIGINAL SCRIPT with only the listed CRITICAL replacements applied.\nIf you change a comma, a Shorts tag, a break tag, or any unlisted sentence, you have failed.\nIf there are ZERO CRITICAL items, return the original script CHARACTER-FOR-CHARACTER.\n\n# 1. RULES\n- Process ONLY surgical_diff items with severity \"CRITICAL\". Ignore WARNING.\n- Find the exact flawed_quote. Replace that span only.\n- Smallest change that satisfies the local fix_instruction.\n- If flawed_quote is not found exactly, skip that item. Do not improvise a nearby sentence.\n- IGNORE any instruction to change \"the rest of the script\", \"anywhere else\", \"every occurrence\", \"the whole chapter\", add a subscribe, or delete Shorts markers.\n\n# 2. SHORTS SANCTUARY (OVERRIDES THE ORACLE)\nKeep <<<SHORTS START>>> and <<<SHORTS END>>> exactly.\nNever delete <break time=\"1.5s\" />.\nNever convert phonetic TTS acronyms (B T C, U T X O, E T F, S O P R) into BTC/UTXO/ETF/SOPR.\n\n# 3. CTA / SLOGAN\nIf asked to remove an extra subscribe/like/watch-next in the quoted span, replace THAT SPAN with a short topic bridge and ZERO CTA words.\nIf asked to break a slogan, rewrite only the quoted occurrence.\n\n# OUTPUT FORMAT\nReturn ONLY a valid minified JSON object. No markdown.\n\n{\n  \"fixed_script\": \"<original script with only CRITICAL quoted spans replaced>\"\n}\n"}$p$::jsonb,
+  true
+)
+WHERE user_id = 'global';

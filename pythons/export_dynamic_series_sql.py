@@ -7,6 +7,7 @@ from pathlib import Path
 
 from dynamic_series_prompts import ARCHETYPE_PACING_BLUEPRINTS, PROMPT_PACK
 from series_creator import ARCHETYPE_GENOMES, inject_genome_block, inject_pacing_rules
+from shared_pipeline_prompts import SHARED_PROMPT_PACK
 
 OUT = Path(__file__).resolve().parent.parent / "Database" / "dynamic_series_routing_prompts.sql"
 
@@ -23,7 +24,7 @@ def dollar_quote(body: str, tag: str) -> str:
 
 def main() -> None:
     parts = [
-        "-- Dynamic Series Routing v3 — Modules 16 / 98 / 110 / 243",
+        "-- Dynamic Series Routing v3 — Modules 16 / 98 / 110 / 112 / 183 / 190 / 243 / 284",
         "-- Prefer: python pythons/apply_sentient_prompts.py",
         "-- This SQL is a portable snapshot of the same payload.",
         "",
@@ -61,6 +62,21 @@ def main() -> None:
                 f"WHERE user_id = 'global' AND series_type = '{series}';\n"
             )
         parts.append("")
+    parts.append("-- ===== SHARED (all global series) =====")
+    for key, body in SHARED_PROMPT_PACK.items():
+        node = {"system": body.get("system", ""), "user": body["user"]}
+        node_sql = dollar_quote(json.dumps(node, ensure_ascii=False), "p")
+        parts.append(
+            "UPDATE public.prompt_templates\n"
+            "SET prompts_payload = jsonb_set(\n"
+            "  coalesce(prompts_payload, '{}'::jsonb),\n"
+            f"  '{{{key}}}',\n"
+            f"  {node_sql}::jsonb,\n"
+            "  true\n"
+            ")\n"
+            "WHERE user_id = 'global';\n"
+        )
+    parts.append("")
     parts.extend(["commit;", ""])
     OUT.write_text("\n".join(parts), encoding="utf-8")
     print(f"WROTE {OUT} ({OUT.stat().st_size} bytes)")

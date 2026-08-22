@@ -42,11 +42,13 @@ DEFAULT_OPENAI_TIMEOUT_S = 90.0
 DEFAULT_MODEL = "gpt-4o"
 
 # Prompt keys that must carry <SERIES_GENOME> so live-market infection cannot
-# cross series boundaries (Architect + Synthesis + Red Team + OSINT Director).
+# cross series boundaries (Architect + Synthesis + Red Team + Quality Oracle +
+# OSINT Director).
 GENOME_AWARE_PROMPT_KEYS: tuple[str, ...] = (
     "m16_pacing_architect",
     "m98_data_audit",
     "m110_red_team",
+    "m190_quality_oracle",
     "m243_osint_director",
 )
 
@@ -571,6 +573,7 @@ def apply_blueprint_to_prompts_payload(
       - m16_pacing_architect.user  ← genome + pacing blueprint
       - m98_data_audit.user        ← genome (blocks live-metric synthesis when off)
       - m110_red_team.user         ← genome (mythbuster vs trading red team)
+      - m190_quality_oracle.user   ← genome (Dark Finance axes remap by narrative)
       - m243_osint_director.user   ← genome (search doctrine)
     """
     if "m16_pacing_architect" not in prompts_payload:

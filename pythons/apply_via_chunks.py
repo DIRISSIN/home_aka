@@ -13,6 +13,7 @@ from pathlib import Path
 
 from dynamic_series_prompts import ARCHETYPE_PACING_BLUEPRINTS, PROMPT_PACK
 from series_creator import ARCHETYPE_GENOMES, inject_genome_block, inject_pacing_rules
+from shared_pipeline_prompts import SHARED_PROMPT_PACK
 
 CHUNK_DIR = Path(__file__).resolve().parent.parent / "Database" / "prompt_sql_chunks"
 
@@ -76,6 +77,25 @@ def main() -> None:
             path = CHUNK_DIR / f"{series}_{idx:02d}.sql"
             path.write_text(sql + "\n", encoding="utf-8")
             print(f"WROTE {path.name} ({len(sql)} chars)")
+
+    for key, body in SHARED_PROMPT_PACK.items():
+        node = json.dumps(
+            {"system": body.get("system", ""), "user": body["user"]},
+            ensure_ascii=False,
+        )
+        sql = (
+            "UPDATE public.prompt_templates\n"
+            "SET prompts_payload = jsonb_set(\n"
+            "  coalesce(prompts_payload, '{}'::jsonb),\n"
+            f"  '{{{key}}}',\n"
+            f"  {dollar_quote(node, 'p')}::jsonb,\n"
+            "  true\n"
+            ")\n"
+            "WHERE user_id = 'global';"
+        )
+        path = CHUNK_DIR / f"SHARED_{key}.sql"
+        path.write_text(sql + "\n", encoding="utf-8")
+        print(f"WROTE {path.name} ({len(sql)} chars)")
 
 
 if __name__ == "__main__":

@@ -19753,7 +19753,7 @@
                                 "messages": [
                                     {
                                         "role": "user",
-                                        "content": "{{295.m190_quality_oracle.user}}\n### CONTEXTTARGET LANGUAGE: {{2.language}}CREATOR VOICE DNA (GROUND TRUTH FOR AUTHENTICITY): {{2.style_sample}}\n### SCRIPT TO EVALUATE:{{281.Current_Script}}"
+                                        "content": "{{295.m190_quality_oracle.user}}\n### CONTEXT\nTARGET LANGUAGE: {{2.language}}\nREPAIR_PASS: {{281.Revision_Count}}\nCREATOR VOICE DNA (GROUND TRUTH FOR AUTHENTICITY): {{2.style_sample}}\n### SCRIPT TO EVALUATE:\n{{281.Current_Script}}"
                                     }
                                 ],
                                 "response_format": "json_object",

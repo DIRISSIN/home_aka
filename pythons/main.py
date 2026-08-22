@@ -14,6 +14,7 @@ load_dotenv()
 import openai
 
 from sponsor_parser import router as sponsor_router
+from audio_aligner import get_router as get_aligner_router
 from series_creator import (
     apply_blueprint_to_prompts_payload,
     create_custom_series_async,
@@ -47,6 +48,7 @@ app.add_middleware(
 )
 
 app.include_router(sponsor_router)
+app.include_router(get_aligner_router())
 
 
 # ---------------------------------------------------------------------------
